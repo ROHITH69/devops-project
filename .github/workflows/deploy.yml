@@ -26,6 +26,9 @@ jobs:
       - name: Build Docker image
         run: docker build -t devops-project .
 
+      - name: check in docker image
+        run: docker images
+
       - name: Tag image
         run: |
           docker tag devops-project:latest 594486940981.dkr.ecr.us-east-1.amazonaws.com/devops-project:latest
