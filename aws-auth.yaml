@@ -1,0 +1,22 @@
+apiVersion: v1
+data:
+  mapRoles: |
+    - rolearn: arn:aws:iam::594486940981:role/default-eks-node-group-20260412094904010500000003
+      groups:
+      - system:bootstrappers
+      - system:nodes
+      username: system:node:{{EC2PrivateDNSName}}
+
+  mapUsers: |
+    - userarn: arn:aws:iam::594486940981:user/rohith-user
+      username: github-actions
+      groups:
+        - system:masters
+
+kind: ConfigMap
+metadata:
+  creationTimestamp: "2026-04-12T10:01:28Z"
+  name: aws-auth
+  namespace: kube-system
+  resourceVersion: "1142"
+  uid: dce8b311-622d-476e-a384-9d86b66371af
